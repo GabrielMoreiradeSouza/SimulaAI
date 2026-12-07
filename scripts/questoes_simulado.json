@@ -1,0 +1,242 @@
+[
+  [
+    "Qual é a finalidade principal de uma classe abstrata?",
+    "Armazenar apenas números.|Definir um contrato para subclasses.|Impedir toda herança.|Executar cálculos automaticamente.",
+    "B",
+    "Ela define uma estrutura comum e métodos que subclasses concretas devem implementar."
+  ],
+  [
+    "I. ABC e abstractmethod pertencem a abc. II. Uma classe com método abstrato pendente pode ser instanciada normalmente. III. Subclasses concretas implementam métodos abstratos herdados. Quais estão corretas?",
+    "Somente I.|I e II.|I e III.|II e III.",
+    "C",
+    "I e III estão corretas; uma classe ainda abstrata não é instanciável."
+  ],
+  [
+    "Para 160 km, Carro calcula distância/80 e Bicicleta distância/20. Quais são os tempos em horas?",
+    "2 e 8.|8 e 2.|80 e 20.|2 e 20.",
+    "A",
+    "160/80 = 2 e 160/20 = 8."
+  ],
+  [
+    "Analise: import numpy as np; a = np.array([2, 4, 6]); print(a[1] * 2). Qual é a saída?",
+    "2|4|6|8",
+    "D",
+    "O índice 1 contém 4; 4 × 2 = 8."
+  ],
+  [
+    "Se a = np.array([1, 2, 3, 4]), qual é o resultado de a[1:3]?",
+    "[1, 2, 3]|[2, 3]|[2, 3, 4]|[1, 2]",
+    "B",
+    "O início é incluído e o índice final é excluído."
+  ],
+  [
+    "Sobre NumPy: I. Uma fatia básica pode compartilhar dados com o original. II. copy() cria cópia independente. III. * sempre realiza produto matricial. Qual está ERRADA?",
+    "Somente I.|Somente II.|Somente III.|I e II.",
+    "C",
+    "* multiplica elemento a elemento; use @ para produto matricial."
+  ],
+  [
+    "Em uma matriz 2D do NumPy, sum(axis=0) calcula normalmente:",
+    "Soma de cada coluna.|Soma de cada linha.|Número de dimensões.|Produto matricial.",
+    "A",
+    "O eixo 0 é reduzido, produzindo somas por coluna."
+  ],
+  [
+    "Qual alternativa descreve corretamente uma Series do Pandas?",
+    "Tabela obrigatoriamente com várias colunas.|Estrutura sem índices.|Função exclusiva para ler CSV.|Estrutura unidimensional com rótulos.",
+    "D",
+    "Series representa dados em uma dimensão com índice."
+  ],
+  [
+    "Considere df com coluna idade = [17, 20, 25]. Quantas linhas retorna df[df[\"idade\"] >= 20]?",
+    "Uma.|Duas.|Três.|Nenhuma.",
+    "B",
+    "São selecionadas as idades 20 e 25."
+  ],
+  [
+    "I. loc seleciona por rótulo. II. iloc seleciona por posição inteira. III. fillna pode preencher dados ausentes. Quais estão corretas?",
+    "Somente I.|I e II.|I, II e III.|II e III.",
+    "C",
+    "As três descrevem usos corretos no Pandas."
+  ],
+  [
+    "Uma loja deseja calcular a média de vendas por cidade. Qual operação é apropriada?",
+    "df.groupby(\"cidade\")[\"vendas\"].mean()|df.dropna(\"cidade\")|df.unique().sum()|df.read_csv().shape",
+    "A",
+    "groupby reúne registros por cidade e mean calcula a média."
+  ],
+  [
+    "Quais estão ERRADAS? I. merge pode unir tabelas por chave. II. concat pode combinar tabelas em um eixo. III. read_csv grava um arquivo.",
+    "I e II.|Somente I.|Somente II.|Somente III.",
+    "D",
+    "read_csv lê; to_csv grava arquivos CSV."
+  ],
+  [
+    "Uma empresa possui transações rotuladas fraude/não fraude e quer prever a classe de novas transações. Qual abordagem é adequada?",
+    "Agrupamento não supervisionado.|Classificação supervisionada.|Regressão para prever apenas preços.|Ordenação alfabética.",
+    "B",
+    "Há rótulos conhecidos e a saída é uma categoria."
+  ],
+  [
+    "I. Classificação prevê categorias. II. Regressão prevê valores numéricos. III. Agrupar clientes sem rótulos é não supervisionado. Quais estão corretas?",
+    "Somente I.|I e II.|I, II e III.|Somente III.",
+    "C",
+    "As três descrevem tarefas usuais de ML."
+  ],
+  [
+    "Qual é o papel adequado do conjunto de teste?",
+    "Avaliar ao final a generalização em dados não usados na escolha do modelo.|Ajustar continuamente hiperparâmetros.|Treinar os coeficientes.|Eliminar a necessidade de validação.",
+    "A",
+    "O teste é reservado para avaliação final independente."
+  ],
+  [
+    "Em aprendizado por reforço, um agente aprende principalmente por:",
+    "Fórmulas sem interação.|Uma tabela obrigatória com todas as respostas.|Apenas regressão linear.|Interação com o ambiente e recompensas.",
+    "D",
+    "O agente escolhe ações e recebe sinais de recompensa."
+  ],
+  [
+    "Um modelo acerta quase tudo no treino, mas erra muito em dados novos. Isso sugere:",
+    "Generalização perfeita.|Overfitting.|Ausência de treinamento.|Sempre underfitting.",
+    "B",
+    "A diferença sugere ajuste excessivo ao treinamento."
+  ],
+  [
+    "Quais estão ERRADAS? I. Ajustar padronização com dados de teste pode causar vazamento. II. k do KNN é hiperparâmetro. III. Escolher repetidamente o modelo pelo teste final preserva sua independência.",
+    "Somente I.|Somente II.|Somente III.|I e II.",
+    "C",
+    "I e II são verdadeiras; a escolha repetida compromete a avaliação final."
+  ],
+  [
+    "Na regressão y = 20 + 0,15x, para x = 480, a previsão vale:",
+    "92.|72.|500.|32.",
+    "A",
+    "20 + 0,15 × 480 = 92."
+  ],
+  [
+    "Na reta y = 10 - 2x, o coeficiente -2 indica que:",
+    "A previsão aumenta 2 por unidade de x.|O intercepto é -2.|x não tem relação com y.|A previsão diminui 2 por unidade adicional de x.",
+    "D",
+    "A inclinação é negativa e vale -2."
+  ],
+  [
+    "Uma imobiliária usa preço = 30 + 4×quartos + 2×vagas, em milhares de reais. Para 3 quartos e 2 vagas, a previsão é:",
+    "42 mil.|46 mil.|38 mil.|50 mil.",
+    "B",
+    "30 + 4×3 + 2×2 = 46."
+  ],
+  [
+    "I. Regressão simples usa um preditor. II. Múltipla usa duas ou mais variáveis preditoras. III. Seu coeficiente pode ser interpretado mantendo os demais preditores fixos. Quais estão corretas?",
+    "I e II.|Somente II.|I, II e III.|II e III.",
+    "C",
+    "As três descrevem a regressão linear e a interpretação de coeficientes."
+  ],
+  [
+    "Quais estão ERRADAS? I. Homocedasticidade significa variância constante dos erros. II. Correlação prova causalidade. III. Multicolinearidade forte pode tornar coeficientes instáveis.",
+    "Somente II.|Somente I.|I e III.|II e III.",
+    "A",
+    "Correlação não demonstra, por si só, uma relação causal."
+  ],
+  [
+    "Um banco quer estimar a probabilidade de uma transação ser fraudulenta. Qual modelo é apropriado para esse objetivo binário?",
+    "Regressão linear como única possibilidade.|concat do Pandas.|Classe abstrata.|Regressão logística.",
+    "D",
+    "A regressão logística binária estima probabilidade da classe positiva."
+  ],
+  [
+    "Se z = 0 na sigmoide p = 1/(1+e^(-z)), qual é p?",
+    "0|0,5|1|2",
+    "B",
+    "Como e^0 = 1, p = 1/2."
+  ],
+  [
+    "No exemplo z = -3 + 0,01×2000 + 0,2×23 - 0,5×2, qual é z?",
+    "16,6|19,6|20,6|23,6",
+    "C",
+    "-3 + 20 + 4,6 - 1 = 20,6."
+  ],
+  [
+    "Sobre regressão logística: I. A sigmoide transforma z em probabilidade. II. O logit é ln(p/(1-p)). III. Uma probabilidade é sempre uma certeza. Quais estão corretas?",
+    "I e II.|Somente III.|II e III.|I, II e III.",
+    "A",
+    "A probabilidade não garante que o evento ocorrerá."
+  ],
+  [
+    "Um sistema sinaliza como fraude uma compra legítima. Esse resultado é:",
+    "Verdadeiro positivo.|Verdadeiro negativo.|Falso negativo.|Falso positivo.",
+    "D",
+    "A classe positiva foi prevista, mas a transação era normal."
+  ],
+  [
+    "Uma fraude passa pelo sistema sem alerta. Esse resultado é:",
+    "Verdadeiro positivo.|Falso negativo.|Falso positivo.|Verdadeiro negativo.",
+    "B",
+    "Uma fraude real foi classificada como negativa."
+  ],
+  [
+    "Em 40 alertas, 30 são fraudes reais. Qual é a precisão?",
+    "30%.|60%.|75%.|90%.",
+    "C",
+    "Precisão = VP/(VP+FP) = 30/40 = 75%."
+  ],
+  [
+    "Há 50 fraudes reais e 30 foram detectadas. Qual é o recall?",
+    "60%.|75%.|30%.|80%.",
+    "A",
+    "Recall = VP/(VP+FN) = 30/50 = 60%."
+  ],
+  [
+    "Quais estão ERRADAS? I. Acurácia alta garante boa detecção de fraudes em dados desbalanceados. II. Uma única matriz de confusão determina a AUC-ROC exata. III. FP e FN podem gerar custos diferentes.",
+    "Somente III.|Somente I.|Somente II.|I e II.",
+    "D",
+    "Acurácia pode mascarar FN; AUC envolve avaliação em vários limiares."
+  ],
+  [
+    "Uma empresa cria atendimento com botões e caminhos fixos para solicitações. Esse bot é principalmente:",
+    "De reforço necessariamente.|Baseado em regras e fluxo.|Um modelo de regressão linear.|Um algoritmo KNN obrigatório.",
+    "B",
+    "O fluxo é determinado por opções e regras configuradas."
+  ],
+  [
+    "Sobre chatbots: I. PLN pode ajudar a compreender linguagem natural. II. Um híbrido pode encaminhar ao atendente. III. Todo chatbot aprende sozinho. Quais estão corretas?",
+    "Somente III.|II e III.|I e II.|I, II e III.",
+    "C",
+    "Os dois primeiros itens são verdadeiros; nem todo bot aprende sozinho."
+  ],
+  [
+    "O Typebot é usado, entre outras possibilidades, para:",
+    "Criar visualmente fluxos conversacionais e formulários interativos.|Garantir que toda previsão seja correta.|Substituir necessariamente qualquer banco de dados.|Calcular apenas distâncias euclidianas.",
+    "A",
+    "O Typebot organiza interações em fluxos e pode integrar serviços."
+  ],
+  [
+    "No KNN de classificação, os 3 vizinhos mais próximos têm rótulos A, B, A. Com pesos iguais, qual é a previsão?",
+    "B|Não é possível determinar.|C|A",
+    "D",
+    "A aparece duas vezes, mais do que B."
+  ],
+  [
+    "No KNN de regressão com pesos iguais, os 3 vizinhos têm valores 10, 14 e 18. Qual é a previsão pela média?",
+    "10|14|16|18",
+    "B",
+    "(10+14+18)/3 = 14."
+  ],
+  [
+    "A distância euclidiana entre (1,2) e (4,6) é:",
+    "3|4|5|7",
+    "C",
+    "A raiz de 3² + 4² é 5."
+  ],
+  [
+    "Quais estão ERRADAS? I. A distância Manhattan entre (1,2) e (4,6) é 7. II. Minkowski com p=2 equivale à euclidiana. III. k muito alto sempre melhora a previsão.",
+    "Somente III.|Somente I.|I e II.|II e III.",
+    "A",
+    "k excessivo pode suavizar demais e piorar a generalização."
+  ],
+  [
+    "Uma empresa usa KNN com renda entre 1.000 e 50.000 e nota entre 1 e 5. Qual medida ajuda a evitar domínio da renda na distância?",
+    "Usar apenas o teste para treinar.|Desconsiderar toda distância.|Aumentar k sem validação.|Ajustar a escala das variáveis usando o conjunto de treino.",
+    "D",
+    "A padronização evita o domínio da escala e não deve aprender com o teste."
+  ]
+]
