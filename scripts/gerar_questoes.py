@@ -57,8 +57,9 @@ for i in range(30):
  numeric(labels[5],f'Uma escola estima nota = {a} + {u}×horas - {v}×faltas. Qual é a previsão para {h} horas e {f} faltas?',y,[y+v,y+u,y+u+v],f'Substituindo: {a} + {u}×{h} - {v}×{f} = {y}.',f'multiple-{i}')
  p=2+i%7;q=3+i//7
  numeric(labels[8],f'Qual é a distância de Manhattan entre (0, 0) e ({p}, {q})?',p+q,[p+q+1,p+q+2,p+q+3],f'Manhattan soma as diferenças absolutas: |{p}| + |{q}| = {p+q}.',f'distance-{i}')
- vp=10+i;fn=10+i;fp=5+i;den=vp+fn
- numeric(labels[6],f'Um detector encontrou {vp} fraudes e deixou passar {fn}. Qual é o recall?', '50%', ['25%','75%','100%'],f'Recall = VP/(VP+FN) = {vp}/({vp}+{fn}) = 50%.',f'recall-{i}')
+ percent=(i%9+1)*10; scale=i//9+1; vp=percent*scale; fn=(100-percent)*scale
+ wrong=[f'{v}%' for v in range(10,101,10) if v!=percent][:3]
+ numeric(labels[6],f'Um detector encontrou {vp} fraudes e deixou passar {fn}. Qual é o recall?', f'{percent}%', wrong,f'Recall = VP/(VP+FN) = {vp}/({vp}+{fn}) = {percent}%.',f'recall-{i}')
  val=2+i;inc=1+i%4; y=val+inc
  numeric(labels[1],'Qual número é exibido pelo código abaixo?',y,[y+1,y+2,y+3],f'O índice 1 contém {val}; somando {inc}, o resultado é {y}.',f'numpy-{i}',f'import numpy as np\na = np.array([{val-1}, {val}, {val+1}])\nprint(a[1] + {inc})')
 # A seleção embaralha alternativas e garante distribuição por conteúdo.
