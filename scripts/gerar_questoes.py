@@ -24,18 +24,19 @@ facts={
 ('KNN usa proximidade com exemplos conhecidos para prever.','KNN ignora completamente os exemplos conhecidos.'),('No KNN, k é o número de vizinhos considerados.','No KNN, k é sempre a quantidade de colunas do arquivo.'),('KNN pode ser usado para classificação e regressão.','KNN só pode ser usado para importar arquivos CSV.'),('Na classificação KNN, a classe mais frequente entre vizinhos pode ser escolhida.','Na classificação KNN, a classe menos frequente é sempre escolhida.'),('Na regressão KNN, é possível usar a média dos valores dos vizinhos.','Na regressão KNN, a média dos vizinhos nunca pode ser usada.'),('Distâncias euclidiana e Manhattan podem produzir valores diferentes.','As distâncias euclidiana e Manhattan são sempre idênticas.'),('Diferenças de escala podem distorcer distâncias do KNN.','A escala dos atributos nunca altera as distâncias do KNN.'),('Valores muito pequenos de k podem aumentar a sensibilidade a ruído.','Valores muito pequenos de k eliminam completamente o efeito de ruído.')]
 }
 from explicacoes import reasons
+from distratores import distractors, subjects
 bank=[]
 def add(topic,level,prompt,opts,answer,explanation,code='',group=''):
  assert len(opts)==4 and 0<=answer<4 and len(set(opts))==4
  bank.append(dict(id=f'q{len(bank)+1:03}',topic=topic,difficulty=level,prompt=prompt,options=opts,answer=answer,explanation=explanation,code=code,group=group))
-# Questões conceituais independentes, cada uma com alternativas verificáveis.
-for topic,items in facts.items():
- for i,(true,false) in enumerate(items):
-  others=[x for j,x in enumerate(items) if j!=i]; R.shuffle(others)
-  for target in ('correta','incorreta'):
-   opts=([true]+[x[1] for x in others[:3]]) if target=='correta' else ([false]+[x[0] for x in others[:3]])
-   keyed=list(enumerate(opts));R.shuffle(keyed); idx=next(k for k,(orig,_) in enumerate(keyed) if orig==0)
-   add(topic,'facil' if i<4 else 'desafiadora',f'Assinale a alternativa {target} sobre {topic}.',[v for _,v in keyed],idx,('A afirmação correta é: '+true if target=='correta' else 'A afirmação está incorreta. O correto é: '+true)+' '+reasons[topic][i],group=f'fact-{topic}-{i}')
+# Cada conjunto de alternativas aborda o mesmo conceito; não misture afirmações de outros itens.
+for topic, items in facts.items():
+ assert len(items)==len(distractors[topic])==len(subjects[topic])
+ for i,(true,_) in enumerate(items):
+  opts=[true]+distractors[topic][i]
+  keyed=list(enumerate(opts)); R.shuffle(keyed)
+  idx=next(k for k,(orig,_) in enumerate(keyed) if orig==0)
+  add(topic,'facil' if i<4 else 'desafiadora',f'Assinale a alternativa correta sobre {subjects[topic][i]}.',[v for _,v in keyed],idx,reasons[topic][i],group=f'fact-{topic}-{i}')
 original=json.loads((out/'scripts/questoes_simulado.json').read_text(encoding='utf-8'))
 for i,(q,opts,a,explain) in enumerate(original,1):
  topic=(labels[0] if i<=3 else labels[1] if i<=7 else labels[2] if i<=12 else labels[3] if i<=18 else labels[4] if i<=20 else labels[5] if i<=23 else labels[6] if i<=32 else labels[7] if i<=35 else labels[8])
@@ -50,7 +51,7 @@ def numeric(topic,prompt,value,wrong,explanation,group,code=''):
  if len(set(opts))<4: return
  pairs=list(enumerate(opts));R.shuffle(pairs);idx=next(i for i,(o,_) in enumerate(pairs) if o==0)
  add(topic,'desafiadora',prompt,[v for _,v in pairs],idx,explanation,code,group)
-for i in range(30):
+for i in range(40):
  b=10+i; m=2+i%5;x=3+i%7;y=b+m*x
  numeric(labels[4],f'Um modelo estima y = {b} + {m}x. Qual é a previsão para x = {x}?',y,[y+1,y-m,y+b],f'Substituindo x: {b} + {m} × {x} = {y}.',f'linear-{i}')
  a=20+i;u=2+i%4;v=1+i%3;h=2+i%5;f=1+i%4;y=a+u*h-v*f

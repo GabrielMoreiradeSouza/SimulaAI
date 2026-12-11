@@ -1,6 +1,6 @@
 # SimulaAI
 
-Site estático de simulados para a Prova 2 de Inteligência Artificial. Possui 328 questões, distribuídas entre nove conteúdos, com modos de 10, 40 ou de 10 a 40 questões. Cada simulado mistura assuntos e dificuldades, embaralha as alternativas e apresenta correção comentada.
+Site estático de simulados para a Prova 2 de Inteligência Artificial. Possui 306 questões, distribuídas entre nove conteúdos, com modos de 10, 40 ou de 10 a 40 questões. Cada simulado mistura assuntos e dificuldades, embaralha as alternativas e apresenta correção comentada.
 
 ## Usar
 
