@@ -5,7 +5,7 @@ distractors = {
 ['São importados do módulo math.','São importados do módulo collections.','São importados do módulo functools.'],
 ['Pode ser instanciada, mas o método pendente retorna None.','Pode ser instanciada somente com super().','Pode ser instanciada se possuir um construtor explícito.'],
 ['Pode ser instanciada mesmo sem implementar os métodos abstratos.','É obrigada a declarar novamente a classe ABC sem implementar métodos.','Implementa obrigatoriamente apenas o primeiro método abstrato.'],
-['Uma classe abstrata pode ter apenas métodos abstratos.','Métodos concretos só podem existir em classes finais.','Qualquer método concreto elimina automaticamente a herança.'],
+['Uma classe abstrata deve ter apenas métodos abstratos.','Métodos concretos só podem existir em classes finais.','Qualquer método concreto elimina automaticamente a herança.'],
 ['A herança substitui todas as funções da classe base por valores vazios.','Uma subclasse herda atributos, mas nunca métodos.','Uma subclasse não pode alterar métodos herdados.'],
 ['Padroniza a velocidade usada por todas as subclasses.','Impede que subclasses forneçam cálculos diferentes.','Garante que todas as subclasses retornem sempre o mesmo tempo.'],
 ['Implementa o método automaticamente em todas as subclasses.','Torna o método privado para as subclasses.','Marca o método para execução automática ao criar qualquer objeto.']],
